@@ -9,7 +9,8 @@ const LS={
  del(k){try{localStorage.removeItem(PRE+k)}catch(e){}},
  keys(){const r=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))r.push(k)}}catch(e){}return r}
 };
-const CFG=Object.assign({name:'',target:7,date:'',weeks:8,theme:'auto',accent:'uk',rate:1,vuk:'',vus:''},LS.get('cfg',{}));
+const CFG=Object.assign({name:'',target:7.5,date:'',weeks:8,theme:'auto',accent:'uk',rate:1,vuk:'',vus:''},LS.get('cfg',{}));
+if(CFG.target<7.5)CFG.target=7.5;
 const saveCfg=()=>LS.set('cfg',CFG);
 /* ---------- utilitas ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -18,7 +19,7 @@ const strip=s=>{const d=document.createElement('div');d.innerHTML=s;return d.tex
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0],ri=(a,b)=>a+(Math.random()*(b-a+1)|0);
 const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const fdate=k=>new Date(k+'T12:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const fdate=k=>new Date(k+'T12:00').toLocaleDateString(CFG.lang==='en'?'en-GB':'id-ID',{day:'numeric',month:'short',year:'numeric'});
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const words=t=>(t.trim().match(/\S+/g)||[]).filter(w=>/[A-Za-z0-9]/.test(w)).length;
 const r5=x=>Math.floor(x*2+.5)/2;

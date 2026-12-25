@@ -17,7 +17,7 @@ const setMax=gs=>gs.reduce((n,g)=>n+g.items.reduce((m,i)=>m+(i.kind==='multi'?i.
 const lines=s=>s.trim().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.split('|').map(x=>x.trim()));
 const vw=r=>({w:r[0],p:r[1],m:r[2],c:r[3],s:r[4],a:r[5]});
 const toks=m=>m.toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3);
-const clash=(a,b)=>{const A=toks(a);return toks(b).some(x=>A.some(y=>x===y||x.length>4&&y.length>4&&(x.includes(y)||y.includes(x))))};
+let clash=(a,b)=>{const A=toks(a);return toks(b).some(x=>A.some(y=>x===y||x.length>4&&y.length>4&&(x.includes(y)||y.includes(x))))};
 function distract(list,me,key,n=3){const same=list.filter(x=>x.w!==me.w&&x.p===me.p&&!clash(x.m,me.m)),rest=list.filter(x=>x.w!==me.w&&!clash(x.m,me.m));const out=[],seen=new Set([me[key]]);for(const x of [...shuffle(same),...shuffle(rest)]){if(seen.has(x[key]))continue;seen.add(x[key]);out.push(x);if(out.length===n)break}return out}
 const blank=(s,w)=>{const r=new RegExp('\\b'+w.replace(/[-]/g,'\\-')+'\\b','i');return r.test(s)?s.replace(r,'_____'):null};
 function vocabItems(){
@@ -46,7 +46,7 @@ const plain=(arr,skill,pre)=>arr.map((r,i)=>mkItem(skill,pre+(i+1),r[0],r.slice(
 function miniItems(sets,skill){return sets.flatMap(s=>s.i.map((r,k)=>({...mkItem(skill,s.id+'.'+(k+1),r[0],r.slice(1)),ctx:s.p?`<div class="passage" >${s.p.split('\n').map(p=>`<p class="en" lang="en">${p}</p>`).join('')}</div>`:null,audio:s.s?{s:s.s,cast:s.cast}:null})))}
 let BANK=null;
 async function bank(){if(BANK)return BANK;await need('vocab','grammar','mini','skillq');BANK=[...miniItems(D.mini.reading,'reading'),...miniItems(D.mini.listening,'listening'),...plain(D.grammar.items,'grammar','g'),...plain(D.skillq.writing,'writing','w'),...plain(D.skillq.speaking,'speaking','s'),...vocabItems()];return BANK}
-const real=i=>i.make?i.make():{...i,ord:null};
+let fixItem=x=>x;const real=i=>fixItem(i.make?i.make():{...i,ord:null});
 /* ---------- generator Listening: acak setiap kali ---------- */
 const DG=['oh','one','two','three','four','five','six','seven','eight','nine'];
 const T1=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],T2=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
