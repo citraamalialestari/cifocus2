@@ -11,7 +11,7 @@ function party(m){toast(m);if(matchMedia('(prefers-reduced-motion:reduce)').matc
 /* ---------- halaman Arena ---------- */
 const GAMES=[['kartu','Kartu hafalan','Jadwal ulang otomatis','lav'],['dikte','Dikte','Dengar, lalu ketik','blue'],['susun','Susun kalimat','Ketuk kata berurutan','mint'],['salah','Cari kesalahan','Ketuk kata yang salah','pink'],['pasang','Pasangkan','6 pasang, secepatnya','yellow'],['kilat','Kilat 60 detik','Benar atau salah?','peach'],['grafik','Baca grafik','Data acak tanpa habis','blue'],['ucap','Ucapkan','Tirukan, HP mendengarkan','peach'],['cepat','Baca cepat','Hitung kata per menit','mint'],['pelatih','Pelatih T/F/NG','Cari bukti di teks','yellow']];
 const GM={};
-const head=(t,s)=>`<p><a href="#/arena">← Arena</a></p><h1>${t}</h1><p class="muted">${s}</p>`;
+const head=(t,s)=>`<h1>${t}</h1>${s?`<p class="muted">${s}</p>`:''}`;
 R.arena=async([g])=>{if(g&&GM[g]){await GM[g]();return}
  const l=lvl(XP.t),a=lvlAt(l),b=lvlAt(l+1),t=XP.d[dkey()]||0,ch=LS.get('chal');badges();
  put(`<h1>Arena</h1><div class="card lav"><div class="row sp"><b style="font-size:20px">Level ${l}</b><span>${XP.t} XP</span></div><div class="bar"><i style="width:${(XP.t-a)/(b-a)*100}%"></i></div><p class="muted">${b-XP.t} XP lagi ke level ${l+1}. Hari ini ${t}/${GOAL()} XP.</p></div>
@@ -27,7 +27,7 @@ const same=(a,b)=>norm(a).replace(/[^a-z0-9' ]/g,'')===norm(b).replace(/[^a-z0-9
 function diff(ref,got){const A=ref.split(/\s+/),k=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9']/g,''),B=got.trim()?got.trim().split(/\s+/):[],n=A.length,m=B.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=k(A[i])===k(B[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);let i=0,j=0,h='',ok=0;while(i<n){if(j<m&&k(A[i])===k(B[j])){h+=`<span class="w-ok">${esc(A[i])}</span> `;ok++;i++;j++}else if(j<m&&L[i][j+1]>=L[i+1][j]){j++}else{h+=`<span class="w-no">${esc(A[i])}</span> `;i++}}return{h,ok,n,p:Math.round(ok/n*100)}}
 /* sesi berulang sederhana */
 function rounds(n,play,done){let i=0,s=0;const nx=ok=>{if(ok)s++;i++;i<n?play(i,nx):done(s)};play(0,nx)}
-const fin=(g,s,n,xp,x='')=>{addXP(xp,g);setTimeout(()=>cele(n?s/n:0),0);M().innerHTML=head('Selesai','')+`<div class="card mint"><div class="stat">${s}/${n}</div><p>+${xp} XP ${x}</p></div><button class="btn" id="ag">Main lagi</button> <a class="btn alt" href="#/arena">Arena</a>`;$('#ag').onclick=()=>GM[g]()};
+const fin=(g,s,n,xp,x='')=>{addXP(xp,g);setTimeout(()=>cele(n?s/n:0),0);M().innerHTML=head('Selesai','')+`<div class="card mint"><div class="stat">${s}/${n}</div><p>+${xp} XP ${x}</p></div><div class="row"><button class="btn" id="ag">Main lagi</button><a class="btn alt" href="#/arena">Arena</a></div>`;$('#ag').onclick=()=>GM[g]()};
 const nextBtn=(box,f,t='Lanjut')=>{const b=el(`<button class="btn wide">${t}</button>`);b.onclick=f;box.append(b);b.focus({preventScroll:true})};
 /* 1. kartu hafalan: sistem Leitner 6 kotak */
 const GAP=[0,1,2,4,9,21,45];

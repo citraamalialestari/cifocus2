@@ -1,4 +1,4 @@
-# IELTS Teman Belajar: cara memasang
+# IELTS Cifocus: cara memasang
 
 Aplikasi latihan IELTS Academic untuk pemakaian pribadi. Semua soal buatan sendiri, bukan soal resmi. Tidak berafiliasi dengan IELTS, British Council, IDP, atau Cambridge.
 
@@ -44,3 +44,8 @@ iPhone tidak memperbarui ikon yang sudah terpasang. Menghapus ikon juga menghapu
 1. Buka aplikasi dari ikon lama: Progres > Unduh cadangan. Pastikan filenya tersimpan di aplikasi File.
 2. Hapus ikon lama, buka alamatnya di Safari, lalu Tambah ke Layar Utama lagi.
 3. Buka dari ikon baru: Progres > Pulihkan, pilih file cadangan tadi.
+
+## Memperbarui ke v10 (dari v7, v8, atau v9)
+Unggah isi `ielts-v10-unggah.zip` ke repository yang sama (Add file > Upload files), dalam SATU kali commit. File lama tidak perlu dihapus.
+Isi: data-dunia.js arena.js bahasa.js boot.js core.js data-en.js data-pro.js hutan.css hutan.js pages.js profil.js sim.js sw.js
+Tunggu 2-3 menit, buka aplikasinya saat online, tunggu 10 detik, tutup sepenuhnya, lalu buka lagi.

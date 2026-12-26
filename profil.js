@@ -4,7 +4,7 @@ SEC.pro=['Jalur 7.5–9','Kesalahan kecil yang menahan skor tinggi','lav'];
 Object.assign(TY,{pro:'Tingkat 8–9'});SK.pro='Jalur 7.5–9';
 const bank1=bank;let proX=0;bank=async()=>{const b=await bank1();if(!proX){proX=1;await need('pro');D.proq.forEach((r,i)=>b.push(mkItem('pro','pr'+(i+1),'pro',r)))}return b};
 /* ---------- avatar ---------- */
-const AVA=['bird','rabbit','owl','fox','hedgehog','frog','bee','snail','squirrel','beaver','deer','turtle','tarsier','butterfly'];
+const AVA=['bird','rabbit','owl','fox','hedgehog','frog','bee','snail','squirrel','beaver','deer','turtle','tarsier','butterfly','tree','mush'];
 const foto=()=>LS.get('foto','');
 const avatar=(z=52)=>{const f=foto();return f?`<span class="ava" style="width:${z}px;height:${z}px"><img src="${f}" alt="" width="${z}" height="${z}"></span>`:`<span class="ava" style="width:${z}px;height:${z}px">${art(AVA.includes(CFG.ava)?CFG.ava:'bird',z*.8)}</span>`};
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const c=document.createElement('canvas'),n=256;c.width=c.height=n;const s=Math.min(i.naturalWidth,i.naturalHeight);c.getContext('2d').drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2,s,s,0,0,n,n);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
@@ -23,7 +23,7 @@ R.set=R.profil=async()=>{await set0();setTab('home');badges();const m=M(),L=lvl(
  $$('[data-lg]',e).forEach(b=>b.onclick=()=>{if(CFG.lang===b.dataset.lg)return;CFG.lang=b.dataset.lg;saveCfg();flush();location.hash='#/profil';location.reload()});
  const nm=$('#nm');nm.addEventListener('input',()=>$('#pn').textContent=nm.value.trim()||(CFG.lang!=='id'?'Study friend':'Teman belajar'))};
 /* ---------- tombol kembali ---------- */
-const UP=(p,a,b)=>({profil:'home',set:'home',hutan:'home',plan:'home',news:'home',write:'drill',speak:'drill',sets:'drill',cerita:a?'cerita':'arena',learn:b?'learn/'+a:a?'learn':''})[p];
+const UP=(p,a,b)=>({profil:'home',set:'home',hutan:'home',plan:'home',news:'home',write:'drill',speak:'drill',sets:'drill',cerita:a?'cerita':'arena',arena:a?'arena':'',learn:b?'learn/'+a:a?'learn':''})[p];
 const back0=decorate;decorate=()=>{back0();if(document.body.classList.contains('exam'))return;const m=M(),[p,a,b]=location.hash.slice(2).split('?')[0].split('/'),u=UP(p,a,b);if(!u||!m.firstElementChild||$('.bk',m))return;m.prepend(el(`<div class="bkr"><a class="bk" href="#/${u}" aria-label="Kembali"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`))};
 /* ---------- perayaan menurut XP: 20 adegan Kiki ---------- */
 const STAR='M0 -10L3 -3.600L10 -3L4.800 1.700L6.300 8.600L0 5L-6.300 8.600L-4.800 1.700L-10 -3L-3 -3.600Z';
@@ -101,3 +101,34 @@ let lastC='';
 function cele(r=0,o={}){const x=o.x??XP.t-SX;SX=XP.t;if(document.body.classList.contains('exam'))return;let k=CEL.findIndex(c=>x>=c[0]);if(k<0)k=4;const sc=pick(KIKI[k].filter(s=>JSON.stringify(s)!==lastC));lastC=JSON.stringify(sc);const old=$('.cele');old&&old.remove();
  const c=el(`<div class="cele c${k}" role="dialog" aria-modal="true" aria-label="+${x} XP"><div class="cw"><div class="ch">${adegan(sc)}</div><b class="cm">${pick(CEL[k][1])}</b><div class="sign"><div><b>+<i>0</i></b><small>XP</small></div>${o.sim?'':`<div><b>${Math.round(r*100)}%</b><small>Akurasi</small></div>`}<div><b>${streak()}</b><small>hari beruntun</small></div></div><button class="btn wide">Lanjut</button></div>${HILL}</div>`);document.body.append(c);
  if(k<=1){party0('');$('#toast').classList.remove('on')}sfx(k<=2?'win':'ok');const n=$('.sign i',c),t0=Date.now(),iv=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/800);n.textContent=Math.round(x*p);if(p>=1)clearInterval(iv)},40);$('.btn',c).focus({preventScroll:true});$('.btn',c).onclick=()=>{c.classList.add('off');setTimeout(()=>c.remove(),260)}}
+/* ---------- v11: penata rapi ----------
+   Tombol dalam satu kelompok dibuat sama lebar dan sama tinggi. Jumlah kolom dipilih dari teks terpanjang
+   (jadi aman untuk semua bahasa menu); sisa baris terakhir direntang atau ditaruh di tengah. */
+const TB='.btn,.chip,.saybtn,.ltr,.wbtn,.tile,.card,.bdg';
+function kolom(n,W,g,m,k,min){ // m: lebar teks satu baris, k: kata terpanjang
+ const muat=c=>(W-g*(c-1))/c;let A=[];for(let c=1;c<=Math.min(n,8);c++)if(muat(c)>=Math.max(min,m)-.5)A.push(c);
+ const b=A[A.length-1]||1;if(b>1){const pas=A.filter(c=>c>1&&n%c===0);if(n<=b)return n;const t=pas[pas.length-1];return t&&t>=b/2?t:b}
+ return n>1&&muat(2)>=k&&m<=muat(2)*1.9?2:1}
+function tata(e){
+ if(e.style.gridTemplateColumns||e.closest('.timer,.bkr,summary,.go,.feed .sb')||e.style.display==='inline-flex')return;
+ const K=[...e.children].filter(x=>!x.hidden);if(!K.length||!e.clientWidth)return;
+ const ubin=e.classList.contains('grid')&&!K.some(x=>x.matches('.btn'));if(!K.every(x=>x.matches(TB))||(!ubin&&K.some(x=>x.matches('.tile,.card')))){if(e.classList.contains('rapi')){e.classList.remove('rapi');K.forEach(x=>x.style.gridColumn='')}return}
+ const cs=getComputedStyle(e),W=e.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),sg=Math.round(W)+'|'+K.map(x=>x.textContent).join('|');if(e._sg===sg&&e.classList.contains('rapi')&&K.every(x=>x.style.gridColumn))return;e._sg=sg;
+ const g=ubin?14:8;let c;
+ if(ubin){c=e.dataset.k?+e.dataset.k:Math.max(1,Math.floor((W+g)/(146+g)));if(c>K.length)c=K.length;if(!e.dataset.k){while(c>2&&K.length%c)c--}}
+ else{e.classList.remove('rapi');e.classList.add('ukur');const m=Math.max(...K.map(x=>x.getBoundingClientRect().width));e.classList.add('ukur2');const k=Math.max(...K.map(x=>x.getBoundingClientRect().width));e.classList.remove('ukur','ukur2');c=kolom(K.length,W,g,Math.ceil(m),Math.ceil(k),44);const p=c<2&&K.length>1&&K[0].matches('.chip')&&k*.84<=(W-g)/2;if(p)c=2;e.classList.toggle('padat',p)}
+ const r=K.length%c;e.style.setProperty('--k',c*(r>1&&c<=3?r:1)*2);e.classList.add('rapi');const u=(r>1&&c<=3?r:1)*2;
+ K.forEach((x,i)=>{const s=i-(K.length-r);x.style.gridColumn=r&&s>=0?(c<=3?`span ${2*c*(r>1?r:1)/r}`:s===0?`${c-r+1} / span 2`:'span 2'):`span ${u}`})}
+/* deret geser: selalu 2 atau 3 pilihan utuh di layar, tidak ada yang terpotong */
+function geser(e){const n=e.children.length;let t=e._gr;if(!t||!t.isConnected){t=e._gr=el('<div class="relk" aria-hidden="true"><i></i></div>');e.after(t);e.addEventListener('scroll',()=>rel(e),{passive:true})}
+ const W=e.clientWidth,sg=W+'|'+e.textContent;if(e._sg!==sg){e._sg=sg;e.classList.remove('geser');e.classList.add('ukur','ukur2');const k=Math.max(...[...e.children].map(x=>x.getBoundingClientRect().width));e.classList.remove('ukur2');const m=[...e.children].map(x=>x.getBoundingClientRect().width).sort((a,b)=>a-b)[Math.floor(n*.8)];e.classList.remove('ukur');
+  let v=Math.max(2,Math.min(6,Math.floor((W+8)/(150+8))));if(k<=(W-16)/3&&m<=(W-16)/3*1.25)v=Math.max(3,v);e.style.setProperty('--v',v);e.classList.add('geser');
+  const j=[...e.children].findIndex(x=>x.classList.contains('on')),pos=Math.max(0,Math.min(n-v,j-(v>2?1:0)))*(W+8)/v,ke=()=>{e.scrollLeft=(getComputedStyle(e).direction==='rtl'?-1:1)*pos;rel(e)};if(j>=0){ke();requestAnimationFrame(ke)}}
+ rel(e)}
+function rel(e){const t=e._gr;if(!t)return;const a=e.clientWidth/e.scrollWidth,p=Math.abs(e.scrollLeft)/Math.max(1,e.scrollWidth-e.clientWidth);t.hidden=a>.99;const i=t.firstChild;i.style.width=a*100+'%';i.style.marginInlineStart=p*(1-a)*100+'%'}
+function rapikan(){const m=M();if(!m)return;m.querySelectorAll('.chips').forEach(e=>e.classList.contains('wrap')||e.children.length<=4?tata(e):geser(e));m.querySelectorAll('.row,.grid,#o').forEach(tata)}
+new MutationObserver(rapikan).observe($('#main'),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','open']});
+let rpT;addEventListener('resize',()=>{clearTimeout(rpT);rpT=setTimeout(rapikan,80)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rapikan);
+keepChip=()=>{}; /* posisi deret kini diatur geser() */
+/* petunjuk soal kosakata ikut bahasa menu (kalimat Inggrisnya tetap) */
+if(EN&&CFG.lang!=='id'){const fx=fixItem,JP=new Set(['kata','ketik','awl','phr','idiom','reg','arti','fam','kolo']);fixItem=x=>{x=fx(x);if(JP.has(x.type)&&typeof x.q==='string'&&window.trNode){const d=document.createElement('div');d.innerHTML=x.q;trNode(d);x.q=d.innerHTML}return x}}
