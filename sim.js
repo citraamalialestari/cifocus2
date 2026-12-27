@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 'use strict';
 /* konversi perkiraan: patokan resmi rata-rata (5, 6, 7, 8); sisanya interpolasi */
 const BT={listening:[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[19,5.5],[16,5],[13,4.5],[10,4],[6,3.5],[4,3],[1,2]],reading:[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[26,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[1,2]]};

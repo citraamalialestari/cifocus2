@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 'use strict';
 /* v12: Kelas Grafik, bedah esai, gym parafrase, detektif jebakan, penguji Speaking, sesi 10 menit, peta band 9, dan gerakan halus */
 const DWI=o=>CFG.lang==='id'?o.id:o.en;
@@ -241,3 +242,6 @@ const gerakOn=()=>CFG.gerak!==false&&!matchMedia('(prefers-reduced-motion:reduce
 function gesek(k,f){let x0=null,y0=0,dx=0;k.classList.add('gesek');k.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;dx=0});k.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;if(Math.abs(dx)<8)return;try{k.setPointerCapture(e.pointerId)}catch(_){}k.style.transition='none';k.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;k.dataset.ke=dx>60?'ya':dx<-60?'no':''});
  const up=()=>{if(x0==null)return;x0=null;k.style.transition='';if(Math.abs(dx)>90){const r=dx>0;k.style.transform=`translateX(${r?120:-120}%) rotate(${r?14:-14}deg)`;k.style.opacity=0;sfx(r?'ok':'tap');setTimeout(()=>f(r?2:0),gerakOn()?190:0)}else{k.style.transform='';k.dataset.ke=''}};k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up)}
 {const p1=pakaiDunia;pakaiDunia=()=>{p1();const B=D.bhs,L=CFG.lang;if(!B||L==='id')return;const v=B[L]||B.en;B.k.forEach((k,i)=>D.en.ui[k]=v[i]||B.en[i]);trP=null;trC.clear()}}
+/* ================= tanda pembuat (jangan dihapus, lihat LICENSE) ================= */
+{const h1=R.home;R.home=async a=>{await h1(a);M().append(el('<p class="calb">Dibuat oleh CAL</p>'))};
+const p1=R.profil;R.set=R.profil=async a=>{await p1(a);M().append(el(`<section class="card yellow calk">${adegan(['girang',28,140,{t:-4,d:['medal','kilau']}],118)}<div><small>Dibuat oleh</small><b class="calm">CAL</b><p>© 2026 CAL. <span dir="auto">Semua hak dilindungi.</span></p><p dir="auto">Dilarang menyalin, mengunggah ulang, atau menjual aplikasi ini tanpa izin CAL.</p></div></section>`),el('<p class="calf"><span>IELTS Cifocus · © 2026 CAL · v13 · Academic</span> <span dir="auto">Materi buatan sendiri, bukan soal resmi. Tidak berafiliasi dengan IELTS, British Council, IDP, atau Cambridge.</span></p>'))}}

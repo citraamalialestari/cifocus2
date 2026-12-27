@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 'use strict';
 /* Lapisan tampilan hutan, cerita, misi, dan permainan baru. Memperluas file lain tanpa mengubahnya. */
 Object.assign(EXTRA,{lang:['lang2'],spk:['spk2']});EXTRA.mini.push('more');EXTRA.wri.push('wri3');

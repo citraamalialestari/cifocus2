@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 'use strict';
 /* Materi, soal, dan pembahasan selalu bahasa Inggris. Menu, keterangan, petunjuk, dan arti kata mengikuti bahasa pilihan pengguna. */
 const EN=true,IDN=CFG.lang==='id';document.documentElement.lang=CFG.lang;

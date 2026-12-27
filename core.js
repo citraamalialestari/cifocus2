@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 'use strict';
 window.D={};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];

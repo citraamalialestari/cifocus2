@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 'use strict';
 /* ---------- XP, level, lencana ---------- */
 const XP=Object.assign({t:0,d:{},b:{},n:{}},LS.get('xp',{}));

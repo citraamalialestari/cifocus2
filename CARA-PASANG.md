@@ -1,5 +1,7 @@
 # IELTS Cifocus: cara memasang
 
+© 2026 CAL. Semua hak dilindungi. Ketentuannya ada di file `LICENSE`.
+
 Aplikasi latihan IELTS Academic untuk pemakaian pribadi. Semua soal buatan sendiri, bukan soal resmi. Tidak berafiliasi dengan IELTS, British Council, IDP, atau Cambridge.
 
 ## 1. Ekstrak ZIP

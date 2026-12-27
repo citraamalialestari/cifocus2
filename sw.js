@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 /* Cache khusus aplikasi ini. Hanya menghapus cache berawalan "ielts2-", jadi aplikasi lain di akun yang sama aman. */
 const CACHE='ielts2-v1';
 const FILES=['./','./index.html','./manifest.webmanifest','./app.css','./core.js','./bank.js','./pages.js','./sim.js','./boot.js',

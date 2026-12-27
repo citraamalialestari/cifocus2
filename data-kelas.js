@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 /* Kelas Grafik, bedah esai, parafrase, jebakan, dan penguji Speaking. Semua materi dan angka buatan sendiri. */
 D.kelas={
 /* ---------- Kelas Grafik ---------- */

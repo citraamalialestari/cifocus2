@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 'use strict';
 /* profil, foto, perayaan akhir sesi, dan bagian Jalur 7.5–9 */
 SEC.pro=['Jalur 7.5–9','Kesalahan kecil yang menahan skor tinggi','lav'];

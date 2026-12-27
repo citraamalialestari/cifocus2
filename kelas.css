@@ -1,3 +1,4 @@
+/* © 2026 CAL · IELTS Cifocus · Semua hak dilindungi. Lihat LICENSE. */
 /* v12: Kelas Grafik dan fitur interaktif */
 .tgh{text-align:center}.besar{font-size:20px;line-height:1.45;font-weight:700;margin:.2em 0 .6em}.muted.num{font-weight:700}
 .card>h2:first-child,.card>.row:first-child>h2{margin-top:0;margin-bottom:8px}.row.sp>h2{margin:0}main>.row.sp:has(>h2){margin-top:22px}
@@ -52,3 +53,8 @@
 :root[data-diam] *,:root[data-diam] *:before,:root[data-diam] *:after{animation:none!important;transition:none!important}
 .card>h3:first-child,.gk>[lang]>p:first-child{margin-top:0}
 .blok .saybtn{background:var(--card)}
+/* tanda pembuat */
+#splash .cals{position:absolute;z-index:3;margin:0;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);text-align:center}#splash .cals span{display:inline-block;background:color-mix(in srgb,var(--card),transparent 8%);color:var(--ink);border-radius:99px;padding:8px 16px;font:700 14px/1.2 ui-rounded,"SF Pro Rounded",-apple-system,sans-serif}
+.calb{text-align:center;color:var(--ink2);font-weight:700;font-size:14.5px;margin:26px 0 6px}.calk{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;margin-top:22px;padding:20px 16px}.calk>svg{display:block;width:142px;height:auto;margin:-8px -12px}.calk small{display:block;font-size:14.5px;color:var(--ink2)}.calk p{margin:0;font-size:15.5px;line-height:1.5}.calm{display:block;font:800 34px/1.15 ui-rounded,"SF Pro Rounded",sans-serif;letter-spacing:.04em;margin:0 0 6px}
+.calf{text-align:center;color:var(--ink2);font-size:14.5px;line-height:1.55;margin:16px 8px 6px;text-wrap:balance}
+.calf span{display:block}html[lang=ar] .calm{text-align:right}
