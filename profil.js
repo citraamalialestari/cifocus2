@@ -23,7 +23,7 @@ R.set=R.profil=async()=>{await set0();setTab('home');badges();const m=M(),L=lvl(
  $$('[data-lg]',e).forEach(b=>b.onclick=()=>{if(CFG.lang===b.dataset.lg)return;CFG.lang=b.dataset.lg;saveCfg();flush();location.hash='#/profil';location.reload()});
  const nm=$('#nm');nm.addEventListener('input',()=>$('#pn').textContent=nm.value.trim()||(CFG.lang!=='id'?'Study friend':'Teman belajar'))};
 /* ---------- tombol kembali ---------- */
-const UP=(p,a,b)=>({profil:'home',set:'home',hutan:'home',plan:'home',news:'home',write:'drill',speak:'drill',sets:'drill',cerita:a?'cerita':'arena',arena:a?'arena':'',learn:b?'learn/'+a:a?'learn':''})[p];
+const UP=(p,a,b)=>({kelas:a?'kelas':'learn',bedah:a?'bedah':'learn',parafrase:'learn',jebakan:'learn',penguji:'learn',band:'learn',sesi:'home',profil:'home',set:'home',hutan:'home',plan:'home',news:'home',write:'drill',speak:'drill',sets:'drill',cerita:a?'cerita':'arena',arena:a?'arena':'',learn:b?'learn/'+a:a?'learn':''})[p];
 const back0=decorate;decorate=()=>{back0();if(document.body.classList.contains('exam'))return;const m=M(),[p,a,b]=location.hash.slice(2).split('?')[0].split('/'),u=UP(p,a,b);if(!u||!m.firstElementChild||$('.bk',m))return;m.prepend(el(`<div class="bkr"><a class="bk" href="#/${u}" aria-label="Kembali"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`))};
 /* ---------- perayaan menurut XP: 20 adegan Kiki ---------- */
 const STAR='M0 -10L3 -3.600L10 -3L4.800 1.700L6.300 8.600L0 5L-6.300 8.600L-4.800 1.700L-10 -3L-3 -3.600Z';

@@ -98,7 +98,7 @@ document.addEventListener('click',e=>{
  if(c&&!document.body.classList.contains('exam')&&!e.target.closest('button,label,a,summary')&&!String(getSelection())){const w=wordAt(e.clientX,e.clientY);if(w){pop.hidden=false;pop.innerHTML=`<div class="row sp"><b style="font-size:20px">${esc(w.w)}</b><button class="saybtn" data-x aria-label="Tutup">Tutup</button></div><div class="row" style="margin-top:6px"><button class="saybtn" data-say="${esc(w.w)}" data-v="uk">UK</button><button class="saybtn" data-say="${esc(w.w)}" data-v="us">US</button><button class="saybtn" data-say="${esc(w.w)}" data-slow="1">Pelan</button><button class="saybtn" data-say="${esc(w.s)}">Kalimat</button><button class="saybtn" data-say="${esc(w.s)}" data-slow="1">Kalimat pelan</button></div>`;return}}
  if(!e.target.closest('#pop')||e.target.closest('[data-x]'))pop.hidden=true},true);
 /* ---------- grafik ---------- */
-const SC=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+const SC=['var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 function nice(m){const p=10**Math.floor(Math.log10(m));for(const k of [1,1.5,2,2.5,3,4,5,6,8,10])if(k*p>=m)return k*p}
 function chart(c){
  const leg=c.series&&c.series.length>1?`<div class="legend">${c.series.map((s,i)=>`<span><i style="background:${SC[i]}"></i>${s[0]}</span>`).join('')}</div>`:'';
